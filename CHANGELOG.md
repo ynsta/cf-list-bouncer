@@ -6,6 +6,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- Built with Go 1.27.4, which fixes a vulnerability in the HTTP stack of Go 1.27.3.
+
+### Changed
+
+- Refreshed third-party dependencies and the container base image.
+
 ## [0.1.2] - 2026-11-09
 
 ### Fixed
