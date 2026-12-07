@@ -6,6 +6,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-07
+
+### Security
+
+- Built with Go 1.27.4, which fixes a vulnerability in the HTTP stack of Go 1.27.3.
+
+### Changed
+
+- Refreshed third-party dependencies and the container base image.
+
 ## [0.1.2] - 2026-11-09
 
 ### Fixed
@@ -43,7 +53,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Signed Linux binaries with SBOM, and a signed multi-arch container image on ghcr.io.
 - `.env.example` listing every setting with its default.
 
-[Unreleased]: https://github.com/ynsta/cf-list-bouncer/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/ynsta/cf-list-bouncer/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/ynsta/cf-list-bouncer/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/ynsta/cf-list-bouncer/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/ynsta/cf-list-bouncer/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/ynsta/cf-list-bouncer/releases/tag/v0.1.0
