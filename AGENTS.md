@@ -469,6 +469,10 @@ without accessing the running container. Errors never contain secret values.
 the Cloudflare API (`httptest`). No CrowdSec instance, no Cloudflare account, no secret is
 needed to develop or test.
 
+`just test` runs the full local gate (race tests, lint, docs check, public-repo guard,
+justfile contract); `just build` builds the image locally with ko (`ko.local:<sha12>`,
+needs docker). Both must pass before a push. The release is a `v*` tag, built by CI.
+
 Running against a real CrowdSec and a real Cloudflare list: see `docs/DEVELOPMENT.md`
 ("Run it for real"). Never point a dev build at a list a production WAF rule uses.
 

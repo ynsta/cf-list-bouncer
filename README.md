@@ -97,6 +97,13 @@ cosign verify ghcr.io/ynsta/cf-list-bouncer:<tag> \
 
 ## Development
 
+```sh
+just test    # race tests, lint, docs check, public-repo guard
+just build   # local image ko.local:<sha12> (needs docker and ko)
+```
+
+A release is a `v*` tag; CI builds, signs and publishes it.
+
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Contributions follow [AGENTS.md](AGENTS.md).
 
 ## License
