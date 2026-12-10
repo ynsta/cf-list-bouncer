@@ -5,7 +5,7 @@ Rules for agents and contributors: [`AGENTS.md`](../AGENTS.md). This guide is th
 ## Prerequisites
 
 - Go (version from `go.mod`), `golangci-lint` v2, `govulncheck`, `gh` (GitHub CLI).
-- Optional: `ko` to build the image locally, `actionlint` for workflow changes.
+- `just`. Optional: `ko` to build the image locally, `actionlint` for workflow changes.
 - AI workflow: the [superpowers](https://github.com/obra/superpowers) skills.
 
 ```sh
@@ -13,6 +13,8 @@ ln -s ../../scripts/check-public.sh .git/hooks/pre-commit   # once per clone
 ```
 
 ## Inner loop
+
+`just test` runs all of the following except `govulncheck`, plus `scripts/check-public.sh --all`.
 
 ```sh
 go test -race ./...           # whole flow against in-process LAPI + Cloudflare fakes
@@ -42,7 +44,7 @@ LOG_LEVEL=debug ./cf-list-bouncer
 
 Keep key files out of git (`.gitignore` covers `.env`; prefer files outside the clone).
 
-Image: `VERSION=dev KO_DOCKER_REPO=ko.local ko build --bare ./cmd/cf-list-bouncer`.
+Image: `just build` (needs docker and ko) produces `ko.local:<sha12>`, with `-dirty` when the tree has changes.
 
 ## AI-assisted workflow
 
