@@ -222,6 +222,9 @@ commit identity against a pattern list kept **outside** the repository
 (`~/.config/cf-list-bouncer/forbidden-patterns`), so the forbidden words are never
 published themselves. Any hit stops the commit. Never bypass it with `--no-verify`.
 The list only catches what it names: never write private names in the first place.
+CI runs the same script with `--all` (job `check-public` in `.github/workflows/ci.yml`),
+with the pattern list taken from the `CHECK_PUBLIC_PATTERNS` repository secret; the job
+fails when that secret is empty.
 
 Commits use the GitHub noreply identity of the account owning the repository.
 
@@ -236,6 +239,9 @@ Default = feature branches, even solo. `main` reserved for reviewed merged work.
   repository.
 - These four prefixes are the Conventional Commits types, so the branch name and the commits
   on it agree.
+- Exception for the Renovate bot only: its update PRs may be merged by the bot itself once
+  CI is green, when its policy marks the update for automerge. Humans and agents keep the
+  feature branch + PR rule.
 
 ### Before resuming work on existing branch
 
@@ -503,12 +509,13 @@ follow-up.
 
 ## Dependency Upgrade Policy
 
-Dependabot (`.github/dependabot.yml`) opens grouped PRs monthly for Go modules (re-vendored)
-and GitHub Actions. On top of it:
+Renovate, self-hosted by the repository owner (its configuration lives outside this
+repository), opens the update PRs; there is no Dependabot version-update config. It covers
+the Go modules (re-vendored in its PRs), the GitHub Actions (pinned to commit shas by its
+PRs), the tool versions pinned in the workflows (golangci-lint, govulncheck, ko) and the
+distroless base digest in `.ko.yaml`. On top of it:
 
-- Monthly: merge the Dependabot PRs after CI is green; bump the pinned tool versions in the
-  workflows (golangci-lint, govulncheck, ko) and the distroless base digest in `.ko.yaml`,
-  which Dependabot does not cover.
+- Monthly: review and merge the Renovate PRs that are not automerged, after CI is green.
 - Quarterly: review minor versions, re-read release notes of `client_golang`.
 - Critical CVE (CVSS ≥ 9.0): patch within 48h.
 

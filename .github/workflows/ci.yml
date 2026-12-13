@@ -98,3 +98,28 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: scripts/check-docs.sh
+
+  check-public:
+    # The public-repository guard (AGENTS.md "Public Repository") over every tracked file.
+    # The pattern list is the repository secret CHECK_PUBLIC_PATTERNS, written to a temp
+    # file: the script skips silently without a pattern file, so an empty or missing
+    # secret fails here instead.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: scripts/check-public.sh --all
+        env:
+          PATTERNS: ${{ secrets.CHECK_PUBLIC_PATTERNS }}
+        run: |
+          f="$RUNNER_TEMP/forbidden-patterns"
+          # One extended regex per line; CR and blank lines dropped (an empty pattern
+          # would match every line).
+          printf '%s\n' "$PATTERNS" | tr -d '\r' | { grep -v '^[[:space:]]*$' || true; } >"$f"
+          if [ ! -s "$f" ]; then
+            echo "::error::secret CHECK_PUBLIC_PATTERNS is empty or missing"
+            exit 1
+          fi
+          CHECK_PUBLIC_PATTERNS="$f" scripts/check-public.sh --all
