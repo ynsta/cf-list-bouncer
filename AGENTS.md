@@ -222,6 +222,9 @@ commit identity against a pattern list kept **outside** the repository
 (`~/.config/cf-list-bouncer/forbidden-patterns`), so the forbidden words are never
 published themselves. Any hit stops the commit. Never bypass it with `--no-verify`.
 The list only catches what it names: never write private names in the first place.
+CI runs the same script with `--all` (job `check-public` in `.github/workflows/ci.yml`),
+with the pattern list taken from the `CHECK_PUBLIC_PATTERNS` repository secret; the job
+fails when that secret is empty.
 
 Commits use the GitHub noreply identity of the account owning the repository.
 
