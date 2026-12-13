@@ -1,6 +1,6 @@
 # ko builds the container image straight from the Go module: no Dockerfile.
-# The base is pinned by digest so a rebuild of the same tag is reproducible; Dependabot
-# does not update it, bump it by hand with:
+# The base is pinned by digest so a rebuild of the same tag is reproducible; Renovate
+# updates the digest. To check it by hand:
 #   docker buildx imagetools inspect gcr.io/distroless/static-debian13:nonroot
 defaultBaseImage: gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 defaultPlatforms:
