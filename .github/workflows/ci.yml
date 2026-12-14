@@ -28,7 +28,7 @@ jobs:
           cache: true
       - uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.15.0
+          version: v2.16.0
 
   unit-test:
     runs-on: ubuntu-latest
@@ -58,7 +58,7 @@ jobs:
           go-version-file: go.mod
           cache: true
       - run: |
-          go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
           govulncheck ./...
 
   vendor-check:
